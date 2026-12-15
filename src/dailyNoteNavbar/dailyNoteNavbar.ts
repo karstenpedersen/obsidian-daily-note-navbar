@@ -1,7 +1,7 @@
 import { ButtonComponent, MarkdownView, Notice, Menu, moment, Keymap } from "obsidian";
 import { getAllDailyNotes, getDailyNote } from "obsidian-daily-notes-interface";
-import { getDatesInWeekByDate, getDateFromFileName } from "../utils"; 
-import { FileOpenType } from "../types"; 
+import { getDatesInWeekByDate, getDateFromFileName } from "../utils";
+import { FileOpenType } from "../types";
 import { FILE_OPEN_TYPES_MAPPING, FILE_OPEN_TYPES_TO_PANE_TYPE } from "./consts";
 import { getDailyNoteFile } from "../utils";
 import DailyNoteNavbarPlugin from "../main";
@@ -63,13 +63,13 @@ export default class DailyNoteNavbar {
 			const isActive = this.date.format("YYYY-MM-DD") === dateString;
 			const isCurrent = currentDate.format("YYYY-MM-DD") === dateString;
 			const exists = getDailyNote(date, getAllDailyNotes());
-			const stateClass = isActive ? "daily-note-navbar__active" : exists ? "daily-note-navbar__default" : "daily-note-navbar__not-exists"; 
+			const stateClass = isActive ? "daily-note-navbar__active" : exists ? "daily-note-navbar__default" : "daily-note-navbar__not-exists";
 
 			const button = new ButtonComponent(this.containerEl)
 				.setClass("daily-note-navbar__date")
 				.setClass(stateClass)
-				.setButtonText(`${date.format(this.plugin.settings.dateFormat)} ${date.date()}`)
-				.setTooltip(`${date.format(this.plugin.settings.tooltipDateFormat)}`);
+				.setButtonText(date.format(this.plugin.settings.dateFormat))
+				.setTooltip(date.format(this.plugin.settings.tooltipDateFormat));
 			if (isCurrent) {
 				button.setClass("daily-note-navbar__current");
 			}
@@ -128,7 +128,7 @@ export default class DailyNoteNavbar {
 				const fileName = encodeURIComponent(dailyNote.path.slice(0, -extensionLength));
 				const vaultName = this.plugin.app.vault.getName();
 				const url = `obsidian://open?vault=${vaultName}&file=${fileName}`;
-					navigator.clipboard.writeText(url);
+				navigator.clipboard.writeText(url);
 				new Notice("URL copied to your clipboard");
 			}));
 
