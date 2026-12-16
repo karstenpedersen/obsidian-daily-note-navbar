@@ -16,7 +16,7 @@ export interface DailyNoteNavbarSettings {
  * The plugins default settings.
  */
 export const DEFAULT_SETTINGS: DailyNoteNavbarSettings = {
-	dateFormat: "ddd",
+	dateFormat: "ddd D",
 	tooltipDateFormat: "YYYY-MM-DD",
 	dailyNoteDateFormat: "YYYY-MM-DD",
 	firstDayOfWeek: "Monday",

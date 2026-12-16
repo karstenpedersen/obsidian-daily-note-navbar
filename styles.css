@@ -9,7 +9,7 @@
 	background: rgba(var(--interactive-hover), 0);
 	border: 0;
 	box-shadow: none;
-	padding-inline: 4px;
+	padding-inline: 7px;
 	padding-block: 0;
 }
 .daily-note-navbar button:hover {
@@ -21,9 +21,6 @@
 	background: var(--interactive-accent-hover);
 }
 
-.daily-note-navbar__date {
-	min-width: 65px;
-}
 .daily-note-navbar button.daily-note-navbar__active {
 	color: var(--text-on-accent);
 	background: var(--interactive-accent);
@@ -39,13 +36,10 @@
 }
 
 /* Change week buttons */
-.daily-note-navbar__change-week {
-	aspect-ratio: 1 / 1;
-}
 .daily-note-navbar__change-week svg {
 	height: 16px;
 	aspect-ratio: 1 / 1;
-    stroke-width: var(--icon-stroke);
+	stroke-width: var(--icon-stroke);
 }
 
 /* Utility class to hide elements */
